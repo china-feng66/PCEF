@@ -39,3 +39,25 @@ api_base = "YOUR_API_BASE_URL"
 model = "YOUR_MODEL_NAME"
 ```
 # PCEF
+
+Existing timeline summarization and background summarization methods have increasingly
+incorporated event associations and causal signals. However, most of them still emphasize tempo-
+ral organization and factual aggregation, while rarely treating reader-oriented causal explanation
+as an explicit summarization objective. Moreover, existing timeline summarization datasets gen-
+erally lack causal explanation annotations, which limits the eﬀective evaluation of causal-aware
+summaries.
+To address these limitations, we introduce the task of Causal Explanation Summarization
+(CES) and propose a Progressive Causal Explanation Framework (PCEF). PCEF contains three
+progressively enhanced stages: Entity Structuring (ES), which extracts key event elements; His-
+torical Association (HA), which retrieves potentially relevant historical events by integrating se-
+mantic similarity, keyword overlap, and temporal decay; and Causal Summary Generation (CSG),
+which incorporates explicit causal-chain information to explain how historical events may have
+contributed to the current event. Counterfactual analysis is further introduced as an auxiliary soft
+constraint to calibrate the strength of causal expressions and mitigate overconﬁdent causal claims.
+To support evaluation, we construct two sets of causally enriched proxy reference summaries
+using DeepSeek and GPT-4o, and combine dual-reference automatic evaluation with causal ex-
+planation depth scoring. Experiments on four timeline summarization datasets show that PCEF
+generally improves performance across models, datasets, and metrics. In particular, the ﬁnal
+CSG stage achieves relative ROUGE-2 improvements of up to 53.5%, indicating that explicit
+causal-chain information can enhance the structural organization, semantic alignment, and causal-
+explanation orientation of news summaries.
